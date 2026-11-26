@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonardo Thiesen · Aplicativos para bioensaios e manejo de resistência</title>
+<meta name="description" content="Aplicativos em R/Shiny e análise estatística para bioensaios de toxicologia, resistência de insetos e laboratórios de criação.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="img/logos/toxicurve.png">
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+<header class="topo">
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#inicio">Leonardo Thiesen</a>
+    <ul class="nav-links">
+      <li><a href="#aplicativos" data-i18n="nav.apps">Aplicativos</a></li>
+      <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+      <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+    </ul>
+    <button class="idioma" type="button" id="idioma" aria-label="Switch to English">EN</button>
+  </nav>
+
+  <div class="hero" id="inicio">
+    <div class="hero-texto">
+      <h1 data-i18n="hero.title">Da cartela de bioensaio ao relatório, sem planilha no meio</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Desenvolvo aplicativos que conferem os dados do laboratório, ajustam os modelos de dose-resposta e entregam CL50, razão de resistência e gráficos prontos para o relatório.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-verde" href="#contato" data-i18n="hero.cta1">Conversar sobre um projeto</a>
+        <a class="btn btn-claro" href="#aplicativos" data-i18n="hero.cta2">Ver os aplicativos</a>
+      </div>
+    </div>
+
+    <figure class="curva" aria-labelledby="curva-leg">
+      <svg id="curva-svg" viewBox="0 0 560 380" role="img" aria-labelledby="curva-titulo">
+        <title id="curva-titulo">Curvas de dose-resposta de uma população suscetível e de uma população de campo</title>
+      </svg>
+      <figcaption id="curva-leg" data-i18n="hero.fig">Dados simulados. A distância entre as duas curvas na mortalidade de 50% é a razão de resistência.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="secao" id="aplicativos" aria-labelledby="apps-h">
+  <div class="largura">
+    <h2 id="apps-h" data-i18n="apps.title">Aplicativos que já estão em uso</h2>
+    <p class="intro" data-i18n="apps.intro">Cada um nasceu de um protocolo real de laboratório. Todos rodam no navegador, exportam relatório e funcionam com a planilha que a equipe já usa. As imagens mostram dados de exemplo.</p>
+  </div>
+
+  <article class="app" id="toxicurve" aria-labelledby="toxicurve-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/toxicurve.png" alt="" width="56" height="48">
+        <h3 id="toxicurve-h">ToxiCurve</h3>
+      </div>
+      <p class="app-linha" data-i18n="tc.line">Dose-resposta para bioensaios de toxicidade e monitoramento de resistência.</p>
+      <ul class="app-lista">
+        <li data-i18n="tc.l1">Probit, Logit e CLogLog, com escolha do modelo pelo AIC</li>
+        <li data-i18n="tc.l2">Correção de Abbott, CL50 e CL90 com intervalo de confiança</li>
+        <li data-i18n="tc.l3">Razão de resistência contra a população de referência</li>
+        <li data-i18n="tc.l4">Diagnóstico por gráfico meio-normal (HNP) e detecção de outliers</li>
+        <li data-i18n="tc.l5">Relatório em HTML com tabelas e figuras</li>
+      </ul>
+      <a class="link-demo" href="#contato" data-app="ToxiCurve" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/toxicurve_poster.jpg" data-video="toxicurve" aria-label="Vídeo curto do ToxiCurve: carregar o ensaio, comparar modelos, ver curvas e diagnóstico"><source src="video/toxicurve_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela"><img src="img/apps/tc_dr2.png" alt="Curvas de mortalidade por dose para três populações" loading="lazy" width="1427" height="1227"></figure>
+    </div>
+  </article>
+
+  <article class="app app-inv" id="epatoxic" aria-labelledby="epatoxic-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/epatoxic.png" alt="" width="56" height="48">
+        <h3 id="epatoxic-h">EPAToxic</h3>
+      </div>
+      <p class="app-linha" data-i18n="ep.line">Perfil de toxicidade para produtos novos, com leituras repetidas ao longo dos dias.</p>
+      <ul class="app-lista">
+        <li data-i18n="ep.l1">CL por tempo de leitura e TL por dose</li>
+        <li data-i18n="ep.l2">Modelo dose × tempo de Preisler e Robertson</li>
+        <li data-i18n="ep.l3">Teste de igualdade entre réplicas antes de agrupar</li>
+        <li data-i18n="ep.l4">Potência relativa, aditividade e sinergismo de misturas</li>
+        <li data-i18n="ep.l5">Resultados conferidos com o EPA Probit 1.5 e o Throne PROBIT</li>
+      </ul>
+      <a class="link-demo" href="#contato" data-app="EPAToxic" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/epatoxic_poster.jpg" data-video="epatoxic" aria-label="Vídeo curto do EPAToxic: carregar leituras, testar réplicas, CL por tempo e potência relativa"><source src="video/epatoxic_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela"><img src="img/apps/24_tdm_surface.png" alt="Superfície de mortalidade estimada pelo modelo dose × tempo" loading="lazy" width="993" height="671"></figure>
+    </div>
+  </article>
+
+  <article class="app" id="larvalstatus" aria-labelledby="larval-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/larvalstatus.png" alt="" width="48" height="48">
+        <h3 id="larval-h">LaRval Status</h3>
+      </div>
+      <p class="app-linha" data-i18n="ls.line">Bioensaios com lagartas em dieta artificial e em disco foliar.</p>
+      <ul class="app-lista">
+        <li data-i18n="ls.l1">Junta várias planilhas e marca valores impossíveis ou suspeitos</li>
+        <li data-i18n="ls.l2">Edição dos dados na própria tela, com nova checagem</li>
+        <li data-i18n="ls.l3">Mortalidade e mortalidade efetiva por réplica, desfolha e ínstar</li>
+        <li data-i18n="ls.l4">Construtor de gráficos e relatório em PDF e Excel</li>
+      </ul>
+      <a class="link-demo" href="#contato" data-app="LaRval Status" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/larvalstatus_poster.jpg" data-video="larvalstatus" aria-label="Vídeo curto do LaRval Status: juntar planilhas, conferir lagartas, mortalidade e desfolha"><source src="video/larvalstatus_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela"><img src="img/apps/ls_mort2.png" alt="Gráfico de mortalidade por tratamento" loading="lazy" width="1382" height="1039"></figure>
+    </div>
+  </article>
+
+  <article class="app app-inv" id="inherit" aria-labelledby="inherit-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/inherit.png" alt="" width="26" height="48">
+        <h3 id="inherit-h">InheRiT</h3>
+      </div>
+      <p class="app-linha" data-i18n="ih.line">Herança da resistência a inseticidas e a proteínas Bt.</p>
+      <ul class="app-lista">
+        <li data-i18n="ih.l1">Linhagens suscetível e resistente, F1 recíprocos, retrocruzamentos e F2</li>
+        <li data-i18n="ih.l2">Dominância pelos métodos de Stone e de Bourguet</li>
+        <li data-i18n="ih.l3">Testes de segregação, número de genes (Lande) e ligação ao sexo</li>
+        <li data-i18n="ih.l4">Ensaios com proteína e com tecido de planta</li>
+        <li data-i18n="ih.l5">Simulador de cenários para planejar o experimento</li>
+      </ul>
+      <a class="link-demo" href="#contato" data-app="InheRiT" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs" id="inherit-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/inherit_poster.jpg" data-video="inherit" aria-label="Vídeo curto do InheRiT: carregar o ensaio, CL50, dominância e segregação"><source src="video/inherit_16x9_pt.mp4" type="video/mp4"></video></figure>
+    </div>
+  </article>
+
+  <article class="app" id="precoterras" aria-labelledby="preco-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/precoterras.svg" alt="" width="48" height="48">
+        <h3 id="preco-h" data-i18n="pt.name">Preço de Terras SC</h3>
+      </div>
+      <p class="app-linha" data-i18n="pt.line">Estimativa do valor de imóveis rurais em Santa Catarina, para extensionistas.</p>
+      <ul class="app-lista">
+        <li data-i18n="pt.l1">Desenho da área no mapa, com sugestão de posição por declividade e acesso</li>
+        <li data-i18n="pt.l2">Valor da terra por classe de uso, somado às benfeitorias</li>
+        <li data-i18n="pt.l3">Cenários pelos quartis de preço e série histórica da região</li>
+        <li data-i18n="pt.l4">Base em dados públicos de preço de terras</li>
+      </ul>
+      <a class="link-demo" href="#contato" data-app="Preço de Terras SC" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/precoterras_poster.jpg" data-video="precoterras" aria-label="Vídeo curto do Preço de Terras SC: escolher município, área e ver cenários"><source src="video/precoterras_16x9_pt.mp4" type="video/mp4"></video></figure>
+    </div>
+  </article>
+</section>
+
+<section class="secao secao-clara" id="servicos" aria-labelledby="serv-h">
+  <div class="largura">
+    <h2 id="serv-h" data-i18n="sv.title">O que eu faço para o seu laboratório</h2>
+    <div class="servicos">
+      <div class="servico">
+        <h3 data-i18n="sv.a.t">Aplicativo sob medida</h3>
+        <p data-i18n="sv.a.p">Parto do seu protocolo e da planilha que a equipe já preenche. O aplicativo confere os dados, roda as análises do jeito que vocês fazem hoje e gera o relatório no formato que vocês precisam. Fica hospedado na nuvem ou no servidor da instituição.</p>
+      </div>
+      <div class="servico">
+        <h3 data-i18n="sv.b.t">Análise de bioensaios</h3>
+        <p data-i18n="sv.b.p">Você me manda os dados e recebe as análises prontas: dose-resposta, CL e TL com intervalos, razão de resistência, herança da resistência, modelos mistos para ensaios com réplicas no tempo. Com o script em R, para a análise poder ser refeita.</p>
+      </div>
+      <div class="servico">
+        <h3 data-i18n="sv.c.t">Treinamento em R e Shiny</h3>
+        <p data-i18n="sv.c.p">Cursos curtos para equipes e pós-graduação: análise de bioensaios em R, gráficos para publicação e como transformar um script em aplicativo.</p>
+      </div>
+    </div>
+
+    <h3 class="etapas-h" data-i18n="st.title">Como um projeto anda</h3>
+    <ol class="etapas">
+      <li><strong data-i18n="st.1.t">Conversa</strong><span data-i18n="st.1.p">Você me mostra o protocolo, a planilha e o relatório que usa hoje.</span></li>
+      <li><strong data-i18n="st.2.t">Proposta</strong><span data-i18n="st.2.p">Escopo, prazo e valor por escrito, com o que entra e o que fica de fora.</span></li>
+      <li><strong data-i18n="st.3.t">Entrega</strong><span data-i18n="st.3.p">Versões curtas que a equipe testa com dados reais, até a versão final.</span></li>
+      <li><strong data-i18n="st.4.t">Suporte</strong><span data-i18n="st.4.p">Ajustes, novas análises e manutenção quando o protocolo mudar.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" id="sobre" aria-labelledby="sobre-h">
+  <div class="largura sobre">
+    <h2 id="sobre-h" data-i18n="ab.title">Sobre</h2>
+    <div class="sobre-texto">
+      <p data-i18n="ab.p1">Sou Leonardo Thiesen, entomologista e cientista de dados. Desde a graduação trabalho com resistência de insetos a inseticidas e a proteínas Bt, e com a estatística que vem junto.</p>
+      <p data-i18n="ab.p2">No doutorado na ESALQ/USP me aprofundei em R e escrevi as análises que hoje estão por trás destes aplicativos, para tornar mais rápida e mais confiável a análise dos dados do laboratório. No meio do caminho comecei o MBA em Data Science e Analytics da USP/ESALQ, que abriu caminho para soluções mais robustas e para transformar essas análises em aplicativos completos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-escura" id="contato" aria-labelledby="contato-h">
+  <div class="largura contato">
+    <div>
+      <h2 id="contato-h" data-i18n="ct.title">Vamos conversar</h2>
+      <p data-i18n="ct.p">Conte o que o seu laboratório faz e onde a análise trava hoje. Respondo em até dois dias úteis.</p>
+      <ul class="contato-canais">
+        <li><a href="mailto:thiesenleo@gmail.com">thiesenleo@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/leonardo-vinicius-thiesen-653268105/" rel="noopener" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="campo">
+        <label for="f-nome" data-i18n="f.name">Nome</label>
+        <input id="f-nome" name="nome" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="f-email" data-i18n="f.email">E-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="campo">
+        <label for="f-inst" data-i18n="f.org">Instituição ou empresa</label>
+        <input id="f-inst" name="instituicao" autocomplete="organization">
+      </div>
+      <div class="campo">
+        <label for="f-app" data-i18n="f.topic">Assunto</label>
+        <select id="f-app" name="assunto">
+          <option value="Projeto sob medida" data-i18n="f.o1">Aplicativo sob medida</option>
+          <option value="Análise de dados" data-i18n="f.o2">Análise de bioensaios</option>
+          <option value="Treinamento" data-i18n="f.o3">Treinamento</option>
+          <option value="ToxiCurve">Demonstração: ToxiCurve</option>
+          <option value="EPAToxic">Demonstração: EPAToxic</option>
+          <option value="LaRval Status">Demonstração: LaRval Status</option>
+          <option value="InheRiT">Demonstração: InheRiT</option>
+          <option value="Preço de Terras SC">Demonstração: Preço de Terras SC</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-msg" data-i18n="f.msg">Mensagem</label>
+        <textarea id="f-msg" name="mensagem" rows="5" required></textarea>
+      </div>
+      <input type="text" name="_gotcha" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-verde" type="submit" data-i18n="f.send">Enviar mensagem</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <p>© 2026 Leonardo Thiesen</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

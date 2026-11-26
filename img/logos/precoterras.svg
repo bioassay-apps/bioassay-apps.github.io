@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Preço de Terras SC">
+  <defs>
+    <linearGradient id="azul" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F6FE0"/>
+      <stop offset="1" stop-color="#163A82"/>
+    </linearGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DCEBFF"/>
+      <stop offset="1" stop-color="#F6FAFF"/>
+    </linearGradient>
+    <clipPath id="janela"><circle cx="256" cy="212" r="112"/></clipPath>
+  </defs>
+
+  <!-- fundo -->
+  <rect width="512" height="512" rx="112" fill="#FFFFFF"/>
+
+  <!-- marcador de local -->
+  <path d="M256 478 C196 392 98 326 98 212 A158 158 0 1 1 414 212 C414 326 316 392 256 478 Z" fill="url(#azul)"/>
+
+  <!-- paisagem dentro do marcador -->
+  <g clip-path="url(#janela)">
+    <rect x="144" y="100" width="224" height="224" fill="url(#ceu)"/>
+    <circle cx="306" cy="168" r="30" fill="#E0951C"/>
+    <!-- terra ao fundo -->
+    <path d="M144 236 C196 196 250 196 300 220 S356 244 368 232 V324 H144 Z" fill="#6CC230"/>
+    <!-- terra à frente, com linhas de plantio -->
+    <path d="M144 270 C204 236 262 246 312 266 S360 278 368 268 V324 H144 Z" fill="#3FA512"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55">
+      <path d="M176 322 C196 300 214 282 236 266"/>
+      <path d="M226 324 C240 304 254 286 272 270"/>
+      <path d="M278 324 C288 308 298 292 312 278"/>
+      <path d="M328 324 C334 312 340 300 350 288"/>
+    </g>
+  </g>
+  <circle cx="256" cy="212" r="112" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+</svg>
