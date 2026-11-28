@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leonardo Thiesen · Aplicativos para bioensaios e manejo de resistência</title>
-<meta name="description" content="Aplicativos em R/Shiny e análise estatística para bioensaios de toxicologia, resistência de insetos e laboratórios de criação.">
+<title>Leonardo Thiesen · Aplicativos para entomologia e manejo da resistência</title>
+<meta name="description" content="Aplicativos em R/Shiny para bioensaios de resistência a proteínas Bt e inseticidas: CL50, razão de resistência, herança da resistência e relatório pronto.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="img/logos/toxicurve.png">
 </head>
@@ -20,6 +20,7 @@
     <a class="marca" href="#inicio">Leonardo Thiesen</a>
     <ul class="nav-links">
       <li><a href="#aplicativos" data-i18n="nav.apps">Aplicativos</a></li>
+      <li><a href="#sob-medida" data-i18n="nav.custom">Sob medida</a></li>
       <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
       <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
       <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
@@ -29,19 +30,28 @@
 
   <div class="hero" id="inicio">
     <div class="hero-texto">
-      <h1 data-i18n="hero.title">Da cartela de bioensaio ao relatório, sem planilha no meio</h1>
-      <p class="hero-sub" data-i18n="hero.sub">Desenvolvo aplicativos que conferem os dados do laboratório, ajustam os modelos de dose-resposta e entregam CL50, razão de resistência e gráficos prontos para o relatório.</p>
+      <h1 data-i18n="hero.title">Bioensaios analisados em minutos, do mesmo jeito toda vez</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Aplicativos para monitoramento e manejo da resistência a proteínas Bt e inseticidas: dos dados do laboratório à CL50, à razão de resistência e à herança, com relatório pronto.</p>
       <div class="hero-acoes">
         <a class="btn btn-verde" href="#contato" data-i18n="hero.cta1">Conversar sobre um projeto</a>
         <a class="btn btn-claro" href="#aplicativos" data-i18n="hero.cta2">Ver os aplicativos</a>
       </div>
     </div>
 
-    <figure class="curva" aria-labelledby="curva-leg">
-      <svg id="curva-svg" viewBox="0 0 560 380" role="img" aria-labelledby="curva-titulo">
+    <figure class="curva">
+      <svg id="curva-svg" viewBox="0 0 560 360" role="img" aria-labelledby="curva-titulo">
         <title id="curva-titulo">Curvas de dose-resposta de uma população suscetível e de uma população de campo</title>
       </svg>
-      <figcaption id="curva-leg" data-i18n="hero.fig">Dados simulados. A distância entre as duas curvas na mortalidade de 50% é a razão de resistência.</figcaption>
+      <div class="curva-controle">
+        <label for="rr" data-i18n="hero.slider">Arraste para mudar a resistência da população de campo</label>
+        <input type="range" id="rr" min="0" max="2.3" step="0.01" value="0.59">
+        <dl class="curva-leitura" aria-live="polite">
+          <div><dt data-i18n="hero.sus">CL50 suscetível</dt><dd id="lc-sus">28</dd></div>
+          <div><dt data-i18n="hero.field">CL50 campo</dt><dd id="lc-res">109</dd></div>
+          <div><dt data-i18n="hero.rr">Razão de resistência</dt><dd id="rr-val">3,9×</dd></div>
+        </dl>
+      </div>
+      <figcaption data-i18n="hero.fig">Curvas probit com dados simulados. A razão de resistência é a CL50 da população de campo dividida pela CL50 da suscetível.</figcaption>
     </figure>
   </div>
 </header>
@@ -50,15 +60,20 @@
 
 <section class="secao" id="aplicativos" aria-labelledby="apps-h">
   <div class="largura">
-    <h2 id="apps-h" data-i18n="apps.title">Aplicativos que já estão em uso</h2>
-    <p class="intro" data-i18n="apps.intro">Cada um nasceu de um protocolo real de laboratório. Todos rodam no navegador, exportam relatório e funcionam com a planilha que a equipe já usa. As imagens mostram dados de exemplo.</p>
+    <h2 id="apps-h" data-i18n="apps.title">Aplicativos para entomologia</h2>
+    <p class="intro" data-i18n="apps.intro">Para quem monitora e maneja a resistência: ensaios com proteínas e inseticidas, plantas Bt e herança da resistência. Cada aplicativo nasceu de um protocolo real de laboratório, roda no navegador e trabalha com a planilha que a equipe já usa. Telas e vídeos mostram dados de exemplo.</p>
+  </div>
+
+  <div class="largura grupo">
+    <h3 class="grupo-h" data-i18n="g1.title">Proteínas e inseticidas</h3>
+    <p class="grupo-p" data-i18n="g1.p">Linha-básica de suscetibilidade, monitoramento de populações de campo e perfil de toxicidade de produtos novos.</p>
   </div>
 
   <article class="app" id="toxicurve" aria-labelledby="toxicurve-h">
     <div class="app-texto">
       <div class="app-nome">
         <img src="img/logos/toxicurve.png" alt="" width="56" height="48">
-        <h3 id="toxicurve-h">ToxiCurve</h3>
+        <h4 id="toxicurve-h">ToxiCurve</h4>
       </div>
       <p class="app-linha" data-i18n="tc.line">Dose-resposta para bioensaios de toxicidade e monitoramento de resistência.</p>
       <ul class="app-lista">
@@ -68,10 +83,12 @@
         <li data-i18n="tc.l4">Diagnóstico por gráfico meio-normal (HNP) e detecção de outliers</li>
         <li data-i18n="tc.l5">Relatório em HTML com tabelas e figuras</li>
       </ul>
+      <p class="app-ref" data-i18n="tc.ref">As mesmas análises de dose-resposta e razão de resistência foram usadas em <a href="https://doi.org/10.1002/ps.8827" rel="noopener" target="_blank">Thiesen et al. (2025)</a> e <a href="https://doi.org/10.1002/ps.8848" rel="noopener" target="_blank">Dias et al. (2025)</a>, na <i>Pest Management Science</i>.</p>
+      <p class="app-medida" data-i18n="tc.m">Com os dados de exemplo, 3 populações ajustadas em 3 modelos em cerca de 1 segundo.</p>
       <a class="link-demo" href="#contato" data-app="ToxiCurve" data-i18n="apps.demo">Pedir uma demonstração</a>
     </div>
     <div class="app-imgs">
-      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/toxicurve_poster.jpg" data-video="toxicurve" aria-label="Vídeo curto do ToxiCurve: carregar o ensaio, comparar modelos, ver curvas e diagnóstico"><source src="video/toxicurve_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/toxicurve_poster.jpg" data-video="toxicurve"><source src="video/toxicurve_16x9_pt.mp4" type="video/mp4"></video></figure>
       <figure class="tela"><img src="img/apps/tc_dr2.png" alt="Curvas de mortalidade por dose para três populações" loading="lazy" width="1427" height="1227"></figure>
     </div>
   </article>
@@ -80,7 +97,7 @@
     <div class="app-texto">
       <div class="app-nome">
         <img src="img/logos/epatoxic.png" alt="" width="56" height="48">
-        <h3 id="epatoxic-h">EPAToxic</h3>
+        <h4 id="epatoxic-h">EPAToxic</h4>
       </div>
       <p class="app-linha" data-i18n="ep.line">Perfil de toxicidade para produtos novos, com leituras repetidas ao longo dos dias.</p>
       <ul class="app-lista">
@@ -90,10 +107,11 @@
         <li data-i18n="ep.l4">Potência relativa, aditividade e sinergismo de misturas</li>
         <li data-i18n="ep.l5">Resultados conferidos com o EPA Probit 1.5 e o Throne PROBIT</li>
       </ul>
+      <p class="app-medida" data-i18n="ep.m">Com os dados de exemplo, a análise completa de 2 produtos em 5 leituras sai em cerca de 2 segundos.</p>
       <a class="link-demo" href="#contato" data-app="EPAToxic" data-i18n="apps.demo">Pedir uma demonstração</a>
     </div>
     <div class="app-imgs">
-      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/epatoxic_poster.jpg" data-video="epatoxic" aria-label="Vídeo curto do EPAToxic: carregar leituras, testar réplicas, CL por tempo e potência relativa"><source src="video/epatoxic_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/epatoxic_poster.jpg" data-video="epatoxic"><source src="video/epatoxic_16x9_pt.mp4" type="video/mp4"></video></figure>
       <figure class="tela"><img src="img/apps/24_tdm_surface.png" alt="Superfície de mortalidade estimada pelo modelo dose × tempo" loading="lazy" width="993" height="671"></figure>
     </div>
   </article>
@@ -102,66 +120,142 @@
     <div class="app-texto">
       <div class="app-nome">
         <img src="img/logos/larvalstatus.png" alt="" width="48" height="48">
-        <h3 id="larval-h">LaRval Status</h3>
+        <h4 id="larval-h">LaRval Status</h4>
       </div>
-      <p class="app-linha" data-i18n="ls.line">Bioensaios com lagartas em dieta artificial e em disco foliar.</p>
+      <p class="app-linha" data-i18n="ls.line">Bioensaios com lagartas em dieta artificial com proteína e em disco foliar de plantas Bt.</p>
       <ul class="app-lista">
         <li data-i18n="ls.l1">Junta várias planilhas e marca valores impossíveis ou suspeitos</li>
         <li data-i18n="ls.l2">Edição dos dados na própria tela, com nova checagem</li>
         <li data-i18n="ls.l3">Mortalidade e mortalidade efetiva por réplica, desfolha e ínstar</li>
-        <li data-i18n="ls.l4">Construtor de gráficos e relatório em PDF e Excel</li>
+        <li data-i18n="ls.l4">Monta a planilha do ensaio a partir dos alvos e materiais</li>
+        <li data-i18n="ls.l5">Construtor de gráficos e relatório em PDF e Excel</li>
       </ul>
+      <p class="app-medida" data-i18n="ls.m">Com os dados de exemplo, 1.856 lagartas de 3 planilhas reunidas e conferidas em pouco mais de 1 segundo.</p>
       <a class="link-demo" href="#contato" data-app="LaRval Status" data-i18n="apps.demo">Pedir uma demonstração</a>
     </div>
     <div class="app-imgs">
-      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/larvalstatus_poster.jpg" data-video="larvalstatus" aria-label="Vídeo curto do LaRval Status: juntar planilhas, conferir lagartas, mortalidade e desfolha"><source src="video/larvalstatus_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/larvalstatus_poster.jpg" data-video="larvalstatus"><source src="video/larvalstatus_16x9_pt.mp4" type="video/mp4"></video></figure>
       <figure class="tela"><img src="img/apps/ls_mort2.png" alt="Gráfico de mortalidade por tratamento" loading="lazy" width="1382" height="1039"></figure>
     </div>
   </article>
+
+  <div class="largura grupo">
+    <h3 class="grupo-h" data-i18n="g2.title">Plantas Bt e herança da resistência</h3>
+    <p class="grupo-p" data-i18n="g2.p">Do cruzamento entre linhagens ao grau de dominância e ao número de genes, para alimentar modelos de evolução da resistência e estratégias de refúgio. Ensaios com disco foliar de plantas Bt também rodam no LaRval Status.</p>
+  </div>
 
   <article class="app app-inv" id="inherit" aria-labelledby="inherit-h">
     <div class="app-texto">
       <div class="app-nome">
         <img src="img/logos/inherit.png" alt="" width="26" height="48">
-        <h3 id="inherit-h">InheRiT</h3>
+        <h4 id="inherit-h">InheRiT</h4>
       </div>
       <p class="app-linha" data-i18n="ih.line">Herança da resistência a inseticidas e a proteínas Bt.</p>
       <ul class="app-lista">
         <li data-i18n="ih.l1">Linhagens suscetível e resistente, F1 recíprocos, retrocruzamentos e F2</li>
         <li data-i18n="ih.l2">Dominância pelos métodos de Stone e de Bourguet</li>
         <li data-i18n="ih.l3">Testes de segregação, número de genes (Lande) e ligação ao sexo</li>
-        <li data-i18n="ih.l4">Ensaios com proteína e com tecido de planta</li>
+        <li data-i18n="ih.l4">Ensaios com proteína e com tecido de planta Bt</li>
         <li data-i18n="ih.l5">Simulador de cenários para planejar o experimento</li>
       </ul>
+      <p class="app-ref" data-i18n="ih.ref">Os métodos de herança (dominância, segregação e número de genes) são os usados em <a href="https://doi.org/10.1002/ps.8827" rel="noopener" target="_blank">Thiesen et al. (2025)</a> e <a href="https://doi.org/10.1002/ps.8848" rel="noopener" target="_blank">Dias et al. (2025)</a>, na <i>Pest Management Science</i>.</p>
       <a class="link-demo" href="#contato" data-app="InheRiT" data-i18n="apps.demo">Pedir uma demonstração</a>
     </div>
-    <div class="app-imgs" id="inherit-imgs">
-      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/inherit_poster.jpg" data-video="inherit" aria-label="Vídeo curto do InheRiT: carregar o ensaio, CL50, dominância e segregação"><source src="video/inherit_16x9_pt.mp4" type="video/mp4"></video></figure>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/inherit_poster.jpg" data-video="inherit"><source src="video/inherit_16x9_pt.mp4" type="video/mp4"></video></figure>
     </div>
   </article>
 
-  <article class="app" id="precoterras" aria-labelledby="preco-h">
-    <div class="app-texto">
-      <div class="app-nome">
-        <img src="img/logos/precoterras.svg" alt="" width="48" height="48">
-        <h3 id="preco-h" data-i18n="pt.name">Preço de Terras SC</h3>
-      </div>
-      <p class="app-linha" data-i18n="pt.line">Estimativa do valor de imóveis rurais em Santa Catarina, para extensionistas.</p>
-      <ul class="app-lista">
-        <li data-i18n="pt.l1">Desenho da área no mapa, com sugestão de posição por declividade e acesso</li>
-        <li data-i18n="pt.l2">Valor da terra por classe de uso, somado às benfeitorias</li>
-        <li data-i18n="pt.l3">Cenários pelos quartis de preço e série histórica da região</li>
-        <li data-i18n="pt.l4">Base em dados públicos de preço de terras</li>
-      </ul>
-      <a class="link-demo" href="#contato" data-app="Preço de Terras SC" data-i18n="apps.demo">Pedir uma demonstração</a>
+  <div class="largura validacao" id="validacao">
+    <h3 class="grupo-h" data-i18n="vl.title">Resultados conferidos com a literatura</h3>
+    <p class="grupo-p" data-i18n="vl.p">Antes de entrar no aplicativo, cada método é testado contra exemplos publicados. Esses testes fazem parte da bateria automática de cada app: 69 no EPAToxic e 176 no InheRiT.</p>
+    <div class="tabela-rolagem" tabindex="0" role="region" aria-labelledby="vl-cap">
+      <table class="tabela">
+        <caption id="vl-cap" class="visualmente-oculto" data-i18n="vl.cap">Métodos dos aplicativos comparados com resultados publicados</caption>
+        <thead>
+          <tr><th scope="col" data-i18n="vl.h1">Aplicativo</th><th scope="col" data-i18n="vl.h2">Referência</th><th scope="col" data-i18n="vl.h3">O que é comparado</th><th scope="col" data-i18n="vl.h4">Concordância</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>EPAToxic</td><td data-i18n="vl.r1b">EPA Probit 1.5: saídas publicadas por Hossain et al. (2013), 4 tempos de leitura</td><td data-i18n="vl.r1c">Parâmetros do probit, qui-quadrado e CL1 a CL99 com limites fiduciais</td><td data-i18n="vl.r1d">Diferença máxima de 0,2%</td></tr>
+          <tr><td>EPAToxic</td><td data-i18n="vl.r2b">Throne PROBIT: exemplo do manual (Apêndice II)</td><td data-i18n="vl.r2c">Coeficientes, qui-quadrado e TL com limites de Fieller</td><td data-i18n="vl.r2d">Diferença abaixo de 0,0001</td></tr>
+          <tr><td>EPAToxic</td><td data-i18n="vl.r3b">Tabashnik (1992), Tabela 1</td><td data-i18n="vl.r3c">CL50 esperadas de misturas e fator de sinergismo</td><td data-i18n="vl.r3d">Iguais nas casas decimais publicadas</td></tr>
+          <tr><td>InheRiT</td><td data-i18n="vl.r4b">Stone (1968), exemplos do artigo</td><td data-i18n="vl.r4c">Grau de dominância D de cruzamentos recíprocos</td><td data-i18n="vl.r4d">Iguais nas casas decimais publicadas</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="app-imgs">
-      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/precoterras_poster.jpg" data-video="precoterras" aria-label="Vídeo curto do Preço de Terras SC: escolher município, área e ver cenários"><source src="video/precoterras_16x9_pt.mp4" type="video/mp4"></video></figure>
-    </div>
-  </article>
+  </div>
 </section>
 
-<section class="secao secao-clara" id="servicos" aria-labelledby="serv-h">
+<section class="secao secao-clara" id="sob-medida" aria-labelledby="sm-h">
+  <div class="largura">
+    <h2 id="sm-h" data-i18n="sm.title">Também faço sob medida</h2>
+    <p class="intro" data-i18n="sm.intro">A mesma forma de trabalhar serve para outros problemas do laboratório e da fazenda. Alguns exemplos do que dá para construir a partir das planilhas que vocês já têm. As ilustrações usam dados fictícios.</p>
+
+    <div class="conceitos">
+      <div class="conceito">
+        <svg viewBox="0 0 320 170" role="img" aria-labelledby="c1-t"><title id="c1-t">Ilustração de painel com indicadores e uma linha de tendência dentro de limites de controle</title>
+          <rect x="0.5" y="0.5" width="319" height="169" rx="8" fill="#fff" stroke="#d7e1ee"/>
+          <rect x="14" y="14" width="88" height="40" rx="4" fill="#e9f0fc"/><rect x="22" y="24" width="40" height="6" rx="2" fill="#5a6b82"/><rect x="22" y="36" width="56" height="10" rx="2" fill="#1E4FB0"/>
+          <rect x="116" y="14" width="88" height="40" rx="4" fill="#eaf6e2"/><rect x="124" y="24" width="40" height="6" rx="2" fill="#5a6b82"/><rect x="124" y="36" width="48" height="10" rx="2" fill="#2c7a08"/>
+          <rect x="218" y="14" width="88" height="40" rx="4" fill="#fdf4e3"/><rect x="226" y="24" width="40" height="6" rx="2" fill="#5a6b82"/><rect x="226" y="36" width="30" height="10" rx="2" fill="#b26f0a"/>
+          <line x1="14" y1="86" x2="306" y2="86" stroke="#E0951C" stroke-dasharray="4 4"/><line x1="14" y1="146" x2="306" y2="146" stroke="#E0951C" stroke-dasharray="4 4"/>
+          <polyline fill="none" stroke="#1E4FB0" stroke-width="2.5" stroke-linejoin="round" points="14,120 40,112 66,124 92,108 118,116 144,104 170,118 196,110 222,100 248,114 274,92 300,80"/>
+          <circle cx="300" cy="80" r="4.5" fill="#E0483B"/>
+        </svg>
+        <h3 data-i18n="sm.c1.t">Painéis de laboratório</h3>
+        <p data-i18n="sm.c1.p">Indicadores da produção ou dos ensaios, tendência no tempo e alerta quando algo sai do limite. Lê direto da planilha ou do banco de dados que a equipe já alimenta.</p>
+      </div>
+      <div class="conceito">
+        <svg viewBox="0 0 320 170" role="img" aria-labelledby="c2-t"><title id="c2-t">Ilustração de consumo mensal de insumos com previsão e linha de estoque mínimo</title>
+          <rect x="0.5" y="0.5" width="319" height="169" rx="8" fill="#fff" stroke="#d7e1ee"/>
+          <g fill="#1E4FB0"><rect x="24" y="92" width="22" height="58"/><rect x="58" y="80" width="22" height="70"/><rect x="92" y="98" width="22" height="52"/><rect x="126" y="72" width="22" height="78"/><rect x="160" y="84" width="22" height="66"/><rect x="194" y="66" width="22" height="84"/></g>
+          <g fill="none" stroke="#2c7a08" stroke-width="2" stroke-dasharray="4 3"><rect x="228" y="60" width="22" height="90"/><rect x="262" y="54" width="22" height="96"/></g>
+          <line x1="14" y1="112" x2="306" y2="112" stroke="#E0483B" stroke-width="1.5"/>
+          <line x1="14" y1="150.5" x2="306" y2="150.5" stroke="#5a6b82"/>
+          <rect x="14" y="18" width="120" height="8" rx="2" fill="#5a6b82"/><rect x="14" y="32" width="80" height="6" rx="2" fill="#d7e1ee"/>
+        </svg>
+        <h3 data-i18n="sm.c2.t">Gestão de insumos e previsão de compra</h3>
+        <p data-i18n="sm.c2.p">Consumo de dieta, materiais e reagentes por mês, previsão do que vai faltar e lista de compra antes de o estoque chegar ao mínimo.</p>
+      </div>
+      <div class="conceito">
+        <svg viewBox="0 0 320 170" role="img" aria-labelledby="c3-t"><title id="c3-t">Ilustração de cronograma com tarefas em barras ao longo das semanas</title>
+          <rect x="0.5" y="0.5" width="319" height="169" rx="8" fill="#fff" stroke="#d7e1ee"/>
+          <g stroke="#eef3f9"><line x1="96" y1="14" x2="96" y2="156"/><line x1="148" y1="14" x2="148" y2="156"/><line x1="200" y1="14" x2="200" y2="156"/><line x1="252" y1="14" x2="252" y2="156"/></g>
+          <g fill="#5a6b82"><rect x="14" y="26" width="60" height="7" rx="2"/><rect x="14" y="54" width="50" height="7" rx="2"/><rect x="14" y="82" width="66" height="7" rx="2"/><rect x="14" y="110" width="44" height="7" rx="2"/><rect x="14" y="138" width="56" height="7" rx="2"/></g>
+          <rect x="96" y="22" width="70" height="14" rx="3" fill="#1E4FB0"/><rect x="140" y="50" width="88" height="14" rx="3" fill="#3D74D6"/><rect x="190" y="78" width="60" height="14" rx="3" fill="#1E4FB0"/><rect x="222" y="106" width="80" height="14" rx="3" fill="#2c7a08"/><rect x="110" y="134" width="40" height="14" rx="3" fill="#3D74D6"/><rect x="232" y="134" width="40" height="14" rx="3" fill="#3D74D6"/>
+        </svg>
+        <h3 data-i18n="sm.c3.t">Planilhas e cronogramas</h3>
+        <p data-i18n="sm.c3.p">O aplicativo monta a planilha do experimento a partir dos tratamentos e materiais e distribui as tarefas da equipe nas semanas, sem montar nada à mão.</p>
+      </div>
+      <div class="conceito">
+        <svg viewBox="0 0 320 170" role="img" aria-labelledby="c4-t"><title id="c4-t">Ilustração de mapa com áreas coloridas e pontos de monitoramento</title>
+          <rect x="0.5" y="0.5" width="319" height="169" rx="8" fill="#eef3fa" stroke="#d7e1ee"/>
+          <path d="M40 120 L70 60 L130 40 L190 52 L240 34 L286 70 L272 128 L210 146 L140 138 L90 150 Z" fill="#fff" stroke="#b9c8dc"/>
+          <path d="M130 40 L150 96 L90 150" fill="none" stroke="#b9c8dc"/><path d="M150 96 L240 34" fill="none" stroke="#b9c8dc"/><path d="M150 96 L210 146" fill="none" stroke="#b9c8dc"/>
+          <path d="M150 96 L240 34 L286 70 L272 128 L210 146 Z" fill="#eaf6e2"/><path d="M70 60 L130 40 L150 96 L90 150 L40 120 Z" fill="#e9f0fc"/>
+          <g stroke="#fff" stroke-width="1.5"><circle cx="96" cy="92" r="7" fill="#1E4FB0"/><circle cx="190" cy="80" r="7" fill="#2c7a08"/><circle cx="236" cy="112" r="7" fill="#2c7a08"/><circle cx="150" cy="128" r="7" fill="#E0951C"/><circle cx="250" cy="66" r="7" fill="#2c7a08"/></g>
+        </svg>
+        <h3 data-i18n="sm.c4.t">Aplicativos com mapas</h3>
+        <p data-i18n="sm.c4.p">Pontos de coleta, estufas ou talhões no mapa, com a situação de cada um em cores e o histórico a um clique.</p>
+      </div>
+    </div>
+
+    <div class="outra-area" id="outras-areas">
+      <div class="outra-texto">
+        <h3 data-i18n="oa.title">Fora da entomologia</h3>
+        <div class="app-nome app-nome-peq">
+          <img src="img/logos/precoterras.svg" alt="" width="40" height="40">
+          <h4 data-i18n="pt.name">Preço de Terras SC</h4>
+        </div>
+        <p data-i18n="pt.line">Estimativa do valor de imóveis rurais em Santa Catarina, para extensionistas: área desenhada no mapa, valor por classe de terra e benfeitorias, cenários pelos quartis de preço e histórico da região, a partir de dados públicos.</p>
+        <a class="link-demo" href="#contato" data-app="Preço de Terras SC" data-i18n="apps.demo">Pedir uma demonstração</a>
+      </div>
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/precoterras_poster.jpg" data-video="precoterras"><source src="video/precoterras_16x9_pt.mp4" type="video/mp4"></video></figure>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="servicos" aria-labelledby="serv-h">
   <div class="largura">
     <h2 id="serv-h" data-i18n="sv.title">O que eu faço para o seu laboratório</h2>
     <div class="servicos">
@@ -174,8 +268,8 @@
         <p data-i18n="sv.b.p">Você me manda os dados e recebe as análises prontas: dose-resposta, CL e TL com intervalos, razão de resistência, herança da resistência, modelos mistos para ensaios com réplicas no tempo. Com o script em R, para a análise poder ser refeita.</p>
       </div>
       <div class="servico">
-        <h3 data-i18n="sv.c.t">Treinamento em R e Shiny</h3>
-        <p data-i18n="sv.c.p">Cursos curtos para equipes e pós-graduação: análise de bioensaios em R, gráficos para publicação e como transformar um script em aplicativo.</p>
+        <h3 data-i18n="sv.c.t">Treinamento em R</h3>
+        <p data-i18n="sv.c.p">Cursos curtos para equipes e pós-graduação: análise de bioensaios em R e gráficos para publicação.</p>
       </div>
     </div>
 
@@ -189,12 +283,20 @@
   </div>
 </section>
 
-<section class="secao" id="sobre" aria-labelledby="sobre-h">
+<section class="secao secao-clara" id="sobre" aria-labelledby="sobre-h">
   <div class="largura sobre">
     <h2 id="sobre-h" data-i18n="ab.title">Sobre</h2>
     <div class="sobre-texto">
       <p data-i18n="ab.p1">Sou Leonardo Thiesen, entomologista e cientista de dados. Desde a graduação trabalho com resistência de insetos a inseticidas e a proteínas Bt, e com a estatística que vem junto.</p>
       <p data-i18n="ab.p2">No doutorado na ESALQ/USP me aprofundei em R e escrevi as análises que hoje estão por trás destes aplicativos, para tornar mais rápida e mais confiável a análise dos dados do laboratório. No meio do caminho comecei o MBA em Data Science e Analytics da USP/ESALQ, que abriu caminho para soluções mais robustas e para transformar essas análises em aplicativos completos.</p>
+
+      <h3 class="pub-h" data-i18n="pb.title">Publicações e apresentações</h3>
+      <ul class="pubs">
+        <li><span lang="en">Thiesen LV et al. (2025). Characterization of cyantraniliprole resistance in <i>Spodoptera frugiperda</i>: selection, inheritance pattern, and cross-resistance to other diamide insecticides.</span> <i>Pest Management Science</i> 81(8): 4677–4689. <a href="https://doi.org/10.1002/ps.8827" rel="noopener" target="_blank">doi:10.1002/ps.8827</a></li>
+        <li><span lang="en">Dias GS, Machado EP, Sacilotto MG, Thiesen LV, Omoto C (2025). Bifenthrin resistance in <i>Dalbulus maidis</i> (Hemiptera: Cicadellidae): inheritance, cross-resistance, and stability.</span> <i>Pest Management Science</i> 81(8): 4810–4820. <a href="https://doi.org/10.1002/ps.8848" rel="noopener" target="_blank">doi:10.1002/ps.8848</a></li>
+        <li data-i18n="pb.2">Thiesen LV (2025). Caracterização da resistência de <i>Spodoptera frugiperda</i> (Lepidoptera: Noctuidae) a cyantraniliprole. Tese de doutorado em Entomologia, ESALQ/USP.</li>
+        <li data-i18n="pb.3">Thiesen LV (2026). ToxiCurve e LaRval Status: aplicativos para análise de bioensaios. Pôster, XXX Congresso Brasileiro de Entomologia.</li>
+      </ul>
     </div>
   </div>
 </section>
