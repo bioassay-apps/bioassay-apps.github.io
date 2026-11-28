@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261127b">
+<link rel="stylesheet" href="styles.css?v=20261128a">
 <link rel="icon" href="img/logos/toxicurve.png">
 </head>
 <body>
@@ -61,7 +61,7 @@
 <section class="secao" id="aplicativos" aria-labelledby="apps-h">
   <div class="largura">
     <h2 id="apps-h" data-i18n="apps.title">Aplicativos para entomologia</h2>
-    <p class="intro" data-i18n="apps.intro">Para quem monitora e maneja a resistência: ensaios com proteínas e inseticidas, plantas Bt e herança da resistência. Cada aplicativo nasceu de um protocolo real de laboratório, roda no navegador e trabalha com a planilha que a equipe já usa. Telas e vídeos mostram dados de exemplo.</p>
+    <p class="intro" data-i18n="apps.intro">Para quem monitora e maneja a resistência: ensaios com proteínas e inseticidas, plantas Bt, herança e custo adaptativo da resistência. Cada aplicativo nasceu de um protocolo real de laboratório, roda no navegador e trabalha com a planilha que a equipe já usa. Telas e vídeos mostram dados de exemplo.</p>
   </div>
 
   <div class="largura grupo">
@@ -163,6 +163,34 @@
     </div>
     <div class="app-imgs">
       <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/inherit_poster.jpg" data-video="inherit"><source src="video/inherit_16x9_pt.mp4" type="video/mp4"></video></figure>
+    </div>
+  </article>
+
+  <div class="largura grupo">
+    <h3 class="grupo-h" data-i18n="g3.title">Custo adaptativo e efeitos subletais</h3>
+    <p class="grupo-p" data-i18n="g3.p">Tabelas de vida para saber se a resistência custa algo quando o inseticida ou a proteína Bt estão ausentes, o que uma dose subletal faz com os sobreviventes e os descendentes, e se um produto é seletivo a predadores e parasitoides.</p>
+  </div>
+
+  <article class="app" id="lifetrade" aria-labelledby="lifetrade-h">
+    <div class="app-texto">
+      <div class="app-nome">
+        <img src="img/logos/lifetrade.png" alt="" width="48" height="48">
+        <h4 id="lifetrade-h">LifeTRade</h4>
+      </div>
+      <p class="app-linha" data-i18n="lt.line">Tabelas de vida de insetos e ácaros, do registro diário da coorte aos parâmetros do artigo.</p>
+      <ul class="app-lista">
+        <li data-i18n="lt.l1">Tabela de vida por idade, fase e sexo (Chi), com bootstrap e teste pareado entre grupos</li>
+        <li data-i18n="lt.l2">r, λ, R₀ e T com intervalos, e quanto cada parte do ciclo explica da diferença em r</li>
+        <li data-i18n="lt.l3">Curvas de sobrevivência com teste log-rank; duração das fases, fecundidade e longevidade lado a lado</li>
+        <li data-i18n="lt.l4">Custo adaptativo, efeitos subletais (F0 e F1), biologia em hospedeiros e seletividade, com taxas de predação</li>
+        <li data-i18n="lt.l5">Planejamento do tamanho da coorte e relatório em PDF, tabelas em Excel e figuras em 300 dpi</li>
+      </ul>
+      <p class="app-medida" data-i18n="lt.m">Com os dados de exemplo, 300 lagartas de 3 linhagens analisadas com 20.000 reamostragens em menos de 30 segundos.</p>
+      <a class="link-demo" href="#contato" data-app="LifeTRade" data-i18n="apps.demo">Pedir uma demonstração</a>
+    </div>
+    <div class="app-imgs">
+      <figure class="tela tela-video"><video controls muted playsinline preload="none" poster="video/lifetrade_poster.jpg" data-video="lifetrade"><source src="video/lifetrade_16x9_pt.mp4" type="video/mp4"></video></figure>
+      <figure class="tela"><img src="img/apps/lt_biology.png" alt="Duração do ovo, da larva, da pupa e do pré-adulto em três linhagens, com cada uma comparada à suscetível" loading="lazy" width="1067" height="896"></figure>
     </div>
   </article>
 
@@ -336,6 +364,7 @@
           <option value="EPAToxic">Demonstração: EPAToxic</option>
           <option value="LaRval Status">Demonstração: LaRval Status</option>
           <option value="InheRiT">Demonstração: InheRiT</option>
+          <option value="LifeTRade">Demonstração: LifeTRade</option>
           <option value="Preço de Terras SC">Demonstração: Preço de Terras SC</option>
         </select>
       </div>
@@ -358,6 +387,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=20261127b"></script>
+<script src="main.js?v=20261128a"></script>
 </body>
 </html>
